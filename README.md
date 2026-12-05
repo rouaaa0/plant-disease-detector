@@ -1,5 +1,8 @@
 # 🌱 Plant Disease Detector: 99% in the lab, 18% in the field
 
+![CI](https://github.com/rouaaa0/plant-disease-detector/actions/workflows/ci.yml/badge.svg)
+![Python](https://img.shields.io/badge/python-3.12-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-EfficientNet--B0-EE4C2C) ![Gradio](https://img.shields.io/badge/demo-Gradio-F97316)
+
 A deep-learning model that names **38 plant diseases** from a leaf photo and shows **where it looked** to decide.
 
 The interesting part is not the 99%. It's what happened when I tested the model on **real photos taken outdoors**.
