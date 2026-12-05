@@ -1,4 +1,4 @@
-.PHONY: setup data train evaluate explain app test
+.PHONY: setup data train evaluate explain app web deploy test
 
 setup:     ## create venv and install everything
 	python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/pip install -e .
@@ -15,3 +15,7 @@ app:       ## http://127.0.0.1:7860
 	.venv/bin/python app/app.py
 test:
 	.venv/bin/pytest -v
+web:       ## export the model to ONNX for the in-browser demo (web/)
+	.venv/bin/python scripts/export_web.py
+deploy:    ## upload web/ to a free static Hugging Face Space
+	.venv/bin/python scripts/deploy_web.py

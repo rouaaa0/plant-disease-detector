@@ -3,6 +3,8 @@
 ![CI](https://github.com/rouaaa0/plant-disease-detector/actions/workflows/ci.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.12-blue) ![PyTorch](https://img.shields.io/badge/PyTorch-EfficientNet--B0-EE4C2C) ![Gradio](https://img.shields.io/badge/demo-Gradio-F97316)
 
+### 🔗 [**Try the live demo →**](https://rouaaaa123-plant-disease-detector.static.hf.space) (runs in your browser, nothing is uploaded)
+
 A deep-learning model that names **38 plant diseases** from a leaf photo and shows **where it looked** to decide.
 
 The interesting part is not the 99%. It's what happened when I tested the model on **real photos taken outdoors**.
@@ -45,9 +47,10 @@ PlantVillage photos were all taken the same way: one leaf, centered, on a plain 
 
 The app returns the top 3 diagnoses, a Grad-CAM heat-map, and **warns when it is unsure** (< 50% confidence) instead of pretending.
 
-```bash
-make app        # http://127.0.0.1:7860
-```
+- **Live, free:** [rouaaaa123-plant-disease-detector.static.hf.space](https://rouaaaa123-plant-disease-detector.static.hf.space).
+  The model is exported to **ONNX** and runs **in the visitor's browser** (ONNX Runtime Web), so hosting is a free static page
+  and photos never leave the device. The heat-map there is a class activation map (exact for EfficientNet's pooling + linear head).
+- **Local Python app (Gradio + Grad-CAM):** `make app` → http://127.0.0.1:7860
 
 ## 🏗️ How it works
 ```
@@ -72,7 +75,7 @@ make evaluate   # metrics + charts in reports/
 make explain    # Grad-CAM figure
 make test       # unit tests + quality gate
 ```
-Free online demo: `bash scripts/build_space.sh` creates a folder ready to upload to a Hugging Face Space (Gradio).
+Online demo: `make web` (export to ONNX) then `make deploy` (upload to a free static Hugging Face Space, after `hf auth login`).
 
 ## ⚠️ Limits
 - 67% on field photos is far from production-ready; agronomists should not rely on it.
@@ -83,4 +86,4 @@ Free online demo: `bash scripts/build_space.sh` creates a folder ready to upload
 - **PlantVillage**: Hughes & Salathé (2015), via [mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage), CC BY-SA 3.0.
 - **PlantDoc**: Singh et al. (2020), *PlantDoc: A Dataset for Visual Plant Disease Detection*, via [agyaatcoder/PlantDoc](https://huggingface.co/datasets/agyaatcoder/PlantDoc), CC BY 4.0. Demo example images come from its test set.
 
-**Stack:** Python · PyTorch · timm · Grad-CAM · scikit-learn · Gradio · pytest · GitHub Actions
+**Stack:** Python · PyTorch · timm · Grad-CAM · ONNX Runtime Web · scikit-learn · Gradio · pytest · GitHub Actions
