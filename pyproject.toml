@@ -1,0 +1,23 @@
+[project]
+name = "plantdx"
+version = "0.1.0"
+description = "Plant disease detection from leaf photos, tested on real field images"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# these files must set something up (sys.path / matplotlib backend) before importing
+"app/app.py" = ["E402"]
+"src/plantdx/evaluate.py" = ["E402"]
+"src/plantdx/explain.py" = ["E402"]

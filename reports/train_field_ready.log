@@ -1,0 +1,17 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Device: mps | classes: 38
+Adding 8223 field crops x1
+Train images per epoch: 17527 | validation images: 8121
+  epoch 1 step 100/273 loss 2.546 (28 img/s)
+  epoch 1 step 200/273 loss 2.054 (28 img/s)
+Epoch 1: val accuracy 0.9400 (11.4 min)
+  epoch 2 step 100/273 loss 1.291 (27 img/s)
+  epoch 2 step 200/273 loss 1.273 (26 img/s)
+Epoch 2: val accuracy 0.9697 (12.1 min)
+  epoch 3 step 100/273 loss 1.103 (26 img/s)
+  epoch 3 step 200/273 loss 1.093 (26 img/s)
+Epoch 3: val accuracy 0.9764 (12.4 min)
+  epoch 4 step 100/273 loss 0.990 (26 img/s)
+  epoch 4 step 200/273 loss 0.993 (27 img/s)
+Epoch 4: val accuracy 0.9810 (11.8 min)
+Final val accuracy: 0.9810 -> saved models/field_ready.pt

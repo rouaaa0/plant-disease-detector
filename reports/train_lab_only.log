@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Device: mps | classes: 38
+Train images per epoch: 9304 | validation images: 8121
+  epoch 1 step 100/145 loss 1.529 (30 img/s)
+Epoch 1: val accuracy 0.9704 (6.4 min)
+  epoch 2 step 100/145 loss 0.779 (32 img/s)
+Epoch 2: val accuracy 0.9833 (5.7 min)
+  epoch 3 step 100/145 loss 0.727 (35 img/s)
+Epoch 3: val accuracy 0.9884 (5.5 min)
+  epoch 4 step 100/145 loss 0.711 (29 img/s)
+Epoch 4: val accuracy 0.9890 (6.6 min)
+Final val accuracy: 0.9890 -> saved models/lab_only.pt

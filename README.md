@@ -1,0 +1,83 @@
+# 🌱 Plant Disease Detector: 99% in the lab, 18% in the field
+
+A deep-learning model that names **38 plant diseases** from a leaf photo and shows **where it looked** to decide.
+
+The interesting part is not the 99%. It's what happened when I tested the model on **real photos taken outdoors**.
+
+![Lab vs field accuracy](reports/figures/lab_vs_field.png)
+
+## 📊 Results
+
+Two test sets that no model ever trained on:
+- **Lab**: 8,060 PlantVillage photos (single leaf, plain background, studio light)
+- **Field**: 445 leaves cut from PlantDoc photos taken in gardens and fields (clutter, shadows, phone cameras)
+
+| Model | Trained on | Lab accuracy | **Field accuracy** | Field top-3 | Field: sick vs healthy |
+|---|---|---|---|---|---|
+| Lab-trained | 9.3k lab photos | 98.8% | **18.0%** | 40.7% | 72.6% |
+| Field-ready | same + 8.2k field crops, outdoor-style augmentation | 98.2% | **67.4%** | 87.6% | 93.3% |
+
+> In plain words: a model that is right **99 times out of 100** on lab photos is right **less than 1 time in 5** on real photos.
+> Adding real-world photos and "outdoor" augmentation lifts that to **2 in 3**, and the right answer is in the **top 3 for 88%** of field photos,
+> at a cost of only 0.6 points in the lab.
+
+### Why does the lab model fail?
+PlantVillage photos were all taken the same way: one leaf, centered, on a plain grey background. The model can get 99% by learning
+"what this dataset looks like" instead of "what this disease looks like". On a photo with soil, other leaves and sunlight, those shortcuts break.
+
+### Where each model looks (Grad-CAM)
+![Grad-CAM](reports/figures/gradcam_lab_vs_field.png)
+
+*Selected field photos where the lab-trained model is wrong and the field-ready one is right (illustration, not a random sample; the numbers above are the honest summary).*
+
+## 🧪 How I kept the evaluation honest
+- **Split by leaf, not by photo.** PlantVillage has ~2.5 photos of each physical leaf (54,305 photos of 21,339 leaves).
+  A random photo split would put the same leaf in train and test and inflate the score. I used the authors' leaf map so a leaf lives in only one split, and a test checks it.
+- **Removed train/test duplicates.** 11 PlantDoc photos appear in both its public train and test sets; I dropped them from training.
+- **No model selection on the test sets.** Each model is the last epoch of a fixed schedule.
+- **Quality gate in CI:** the build fails if lab accuracy drops below 95% or the field-ready model stops beating the lab-trained one on field photos.
+
+## 🖥️ Demo
+![Demo](reports/figures/demo_screenshot.jpg)
+
+The app returns the top 3 diagnoses, a Grad-CAM heat-map, and **warns when it is unsure** (< 50% confidence) instead of pretending.
+
+```bash
+make app        # http://127.0.0.1:7860
+```
+
+## 🏗️ How it works
+```
+PlantVillage (lab, 54k) ──┐                         ┌──► evaluate: lab test + field test ──► reports/
+                          ├─► data.py ─► manifest ──┤
+PlantDoc (field, 2.5k) ───┘  (leaf-grouped split,   └──► train.py: EfficientNet-B0 (ImageNet pre-trained)
+                              leaf crops, dedup)          fine-tuned on Apple-silicon GPU (MPS)
+                                                                   │
+                                          app.py (Gradio) ◄── explain.py (Grad-CAM)
+```
+
+- **Transfer learning:** EfficientNet-B0 pre-trained on ImageNet (via `timm`), all layers fine-tuned for 4 epochs, AdamW + one-cycle LR, label smoothing.
+- **Outdoor-style augmentation:** random crops, rotations, colour jitter, blur and random erasing, to imitate phone photos.
+- **Laptop budget:** trained on an M3 MacBook (~30 images/s), so I used 250 lab photos per class. Lab accuracy stayed at 98.8%.
+
+## 🚀 Run it yourself
+```bash
+make setup      # venv + dependencies
+make data       # downloads ~3 GB, builds data/manifest.csv
+make train      # both models (~1 h on an M3)
+make evaluate   # metrics + charts in reports/
+make explain    # Grad-CAM figure
+make test       # unit tests + quality gate
+```
+Free online demo: `bash scripts/build_space.sh` creates a folder ready to upload to a Hugging Face Space (Gradio).
+
+## ⚠️ Limits
+- 67% on field photos is far from production-ready; agronomists should not rely on it.
+- PlantDoc covers 27 of the 38 classes, and some classes have only 4–15 field test leaves, so per-class numbers are noisy.
+- Field crops come from hand-drawn boxes; a real app would also need to find the leaf in the photo first.
+
+## 📚 Data & credits
+- **PlantVillage**: Hughes & Salathé (2015), via [mohanty/PlantVillage](https://huggingface.co/datasets/mohanty/PlantVillage), CC BY-SA 3.0.
+- **PlantDoc**: Singh et al. (2020), *PlantDoc: A Dataset for Visual Plant Disease Detection*, via [agyaatcoder/PlantDoc](https://huggingface.co/datasets/agyaatcoder/PlantDoc), CC BY 4.0. Demo example images come from its test set.
+
+**Stack:** Python · PyTorch · timm · Grad-CAM · scikit-learn · Gradio · pytest · GitHub Actions
