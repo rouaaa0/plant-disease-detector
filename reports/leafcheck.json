@@ -1,0 +1,24 @@
+{
+  "threshold": 4.377001762390137,
+  "field_leaves_accepted": 0.9573033707865168,
+  "lab_leaves_accepted": 0.995,
+  "non_leaf_objects_rejected": 0.9906802227063665,
+  "faces_rejected": 1.0,
+  "plant_like_objects_rejected": 0.9734939759036144,
+  "n": {
+    "field_test": 445,
+    "lab_test": 2000,
+    "non_leaf_objects": 8262,
+    "faces": 870
+  },
+  "most_often_mistaken_for_leaves": {
+    "trilobite": 0.186,
+    "brain": 0.163,
+    "pizza": 0.151,
+    "mayfly": 0.1,
+    "pyramid": 0.088,
+    "lotus": 0.076,
+    "butterfly": 0.055,
+    "water_lilly": 0.054
+  }
+}

@@ -35,6 +35,25 @@ PlantVillage photos were all taken the same way: one leaf, centered, on a plain 
 
 *Selected field photos where the lab-trained model is wrong and the field-ready one is right (illustration, not a random sample; the numbers above are the honest summary).*
 
+## 🚫 "Is this even a leaf?"
+A classifier trained on 38 leaf classes **must** pick one of them, even for a selfie or a car.
+So before diagnosing, a second tiny model checks whether the photo is a leaf at all (**out-of-distribution detection**):
+a logistic regression on the network's 1,280-number embedding, trained on leaves vs everyday objects (Imagenette) and faces (LFW).
+The threshold is set on held-out field leaves, and it is tested on **Caltech-101**, which it never saw.
+
+| On photos never used for training | Result |
+|---|---|
+| Everyday objects rejected (8,262 photos, 95 kinds) | **99.1%** |
+| Faces rejected (870 photos) | **100%** |
+| Real field leaves still accepted | 95.7% |
+| Lab leaves still accepted | 99.5% |
+
+![Leaf check](reports/figures/leafcheck_scores.png)
+
+*First attempt, kept for honesty:* a pure distance check (Mahalanobis distance to the nearest class) rejected only 66% of objects and 52% of faces.
+The fine-tuned features push everything towards "leaf"; showing the model examples of "not a leaf" fixed it.
+Hardest objects: trilobites, brains and pizzas (13–19% slip through), which, to be fair, have leaf-like textures.
+
 ## 🧪 How I kept the evaluation honest
 - **Split by leaf, not by photo.** PlantVillage has ~2.5 photos of each physical leaf (54,305 photos of 21,339 leaves).
   A random photo split would put the same leaf in train and test and inflate the score. I used the authors' leaf map so a leaf lives in only one split, and a test checks it.
@@ -73,6 +92,7 @@ make data       # downloads ~3 GB, builds data/manifest.csv
 make train      # both models (~1 h on an M3)
 make evaluate   # metrics + charts in reports/
 make explain    # Grad-CAM figure
+make leafcheck  # "is this a leaf?" check (downloads Caltech-101, Imagenette, LFW)
 make test       # unit tests + quality gate
 ```
 Online demo: `make web` (export to ONNX) then `make deploy` (upload to a free static Hugging Face Space, after `hf auth login`).

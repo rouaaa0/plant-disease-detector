@@ -15,16 +15,20 @@ sys.path.insert(0, str(ROOT / "src"))  # so "import plantdx" works without insta
 
 from plantdx.evaluate import load_model
 from plantdx.explain import Explainer, pretty
+from plantdx.leafcheck import LeafCheck
 
 MODEL_NAME = "field_ready"
 model, classes = load_model(MODEL_NAME, torch.device("cpu"))
 explainer = Explainer(model, classes)
+is_leaf = LeafCheck()  # "is this even a leaf?" (see plantdx/leafcheck.py)
 EXAMPLES = sorted(str(p) for p in (ROOT / "app" / "examples").glob("*.jpg"))
 
 
 def diagnose(image: Image.Image):
     if image is None:
         return None, None, ""
+    if not is_leaf(model, explainer.tf(image.convert("RGB")).unsqueeze(0)):
+        return None, None, "🚫 **This doesn't look like a leaf.** The model only knows plant leaves."
     predictions, heatmap = explainer(image, top_k=3)
     label, confidence = predictions[0]
     if confidence < 0.5:

@@ -1,4 +1,4 @@
-.PHONY: setup data train evaluate explain app web deploy test
+.PHONY: setup data train evaluate explain leafcheck app web deploy test
 
 setup:     ## create venv and install everything
 	python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt && .venv/bin/pip install -e .
@@ -19,3 +19,5 @@ web:       ## export the model to ONNX for the in-browser demo (web/)
 	.venv/bin/python scripts/export_web.py
 deploy:    ## upload web/ to a free static Hugging Face Space
 	.venv/bin/python scripts/deploy_web.py
+leafcheck: ## train + test the "is this a leaf?" check (downloads ~650 MB of non-leaf photos)
+	.venv/bin/python -m plantdx.leafcheck

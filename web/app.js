@@ -10,14 +10,17 @@ const EXAMPLES = [
 ];
 
 const $ = (id) => document.getElementById(id);
-let session, classes;
+let session, classes, leafThreshold;
 
 async function init() {
   ort.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
-  [session, classes] = await Promise.all([
+  let meta;
+  [session, meta] = await Promise.all([
     ort.InferenceSession.create("model.onnx", { executionProviders: ["wasm"] }),
     fetch("classes.json").then((r) => r.json()),
   ]);
+  classes = meta.classes;
+  leafThreshold = meta.leaf_threshold;
   $("verdict").textContent = "Ready: choose a leaf photo.";
   for (const name of EXAMPLES) {
     const img = document.createElement("img");
@@ -27,6 +30,9 @@ async function init() {
     img.onclick = () => diagnose(img.src);
     $("examples").appendChild(img);
   }
+  // Shareable links: ?example=corn_maize_common_rust opens straight on a diagnosis.
+  const example = new URLSearchParams(location.search).get("example");
+  if (EXAMPLES.includes(example)) diagnose(`examples/${example}.jpg`);
 }
 
 // Resize so the shorter side is 255 px, then cut the central 224x224 square.
@@ -119,6 +125,15 @@ async function diagnose(src) {
   drop.appendChild(img.cloneNode());
   $("verdict").textContent = "Thinking…";
   const out = await session.run({ image: toTensor(cropToCanvas(img)) });
+  // Step 1: "is this even a leaf?" If not, don't pretend to diagnose it.
+  if (out.leaf.data[0] < leafThreshold) {
+    $("verdict").innerHTML = `<span class="warn">🚫 This doesn't look like a leaf</span>`;
+    $("sub").textContent = "The model only knows plant leaves. Try a close-up photo of a single leaf.";
+    $("bars").textContent = "";
+    $("cam").getContext("2d").clearRect(0, 0, SIZE, SIZE);
+    return;
+  }
+  // Step 2: which of the 38 classes?
   const best = showResults(softmax(Array.from(out.logits.data)));
   drawCam(out.cams.data, best);
 }

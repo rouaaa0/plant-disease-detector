@@ -1,192 +1,195 @@
-[
- {
-  "id": "Apple___Apple_scab",
-  "name": "Apple · Apple scab",
-  "healthy": false
- },
- {
-  "id": "Apple___Black_rot",
-  "name": "Apple · Black rot",
-  "healthy": false
- },
- {
-  "id": "Apple___Cedar_apple_rust",
-  "name": "Apple · Cedar apple rust",
-  "healthy": false
- },
- {
-  "id": "Apple___healthy",
-  "name": "Apple · healthy",
-  "healthy": true
- },
- {
-  "id": "Blueberry___healthy",
-  "name": "Blueberry · healthy",
-  "healthy": true
- },
- {
-  "id": "Cherry_(including_sour)___Powdery_mildew",
-  "name": "Cherry · Powdery mildew",
-  "healthy": false
- },
- {
-  "id": "Cherry_(including_sour)___healthy",
-  "name": "Cherry · healthy",
-  "healthy": true
- },
- {
-  "id": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
-  "name": "Corn · Cercospora leaf spot Gray leaf spot",
-  "healthy": false
- },
- {
-  "id": "Corn_(maize)___Common_rust_",
-  "name": "Corn · Common rust",
-  "healthy": false
- },
- {
-  "id": "Corn_(maize)___Northern_Leaf_Blight",
-  "name": "Corn · Northern Leaf Blight",
-  "healthy": false
- },
- {
-  "id": "Corn_(maize)___healthy",
-  "name": "Corn · healthy",
-  "healthy": true
- },
- {
-  "id": "Grape___Black_rot",
-  "name": "Grape · Black rot",
-  "healthy": false
- },
- {
-  "id": "Grape___Esca_(Black_Measles)",
-  "name": "Grape · Esca (Black Measles)",
-  "healthy": false
- },
- {
-  "id": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
-  "name": "Grape · Leaf blight (Isariopsis Leaf Spot)",
-  "healthy": false
- },
- {
-  "id": "Grape___healthy",
-  "name": "Grape · healthy",
-  "healthy": true
- },
- {
-  "id": "Orange___Haunglongbing_(Citrus_greening)",
-  "name": "Orange · Haunglongbing (Citrus greening)",
-  "healthy": false
- },
- {
-  "id": "Peach___Bacterial_spot",
-  "name": "Peach · Bacterial spot",
-  "healthy": false
- },
- {
-  "id": "Peach___healthy",
-  "name": "Peach · healthy",
-  "healthy": true
- },
- {
-  "id": "Pepper,_bell___Bacterial_spot",
-  "name": "Pepper (bell) · Bacterial spot",
-  "healthy": false
- },
- {
-  "id": "Pepper,_bell___healthy",
-  "name": "Pepper (bell) · healthy",
-  "healthy": true
- },
- {
-  "id": "Potato___Early_blight",
-  "name": "Potato · Early blight",
-  "healthy": false
- },
- {
-  "id": "Potato___Late_blight",
-  "name": "Potato · Late blight",
-  "healthy": false
- },
- {
-  "id": "Potato___healthy",
-  "name": "Potato · healthy",
-  "healthy": true
- },
- {
-  "id": "Raspberry___healthy",
-  "name": "Raspberry · healthy",
-  "healthy": true
- },
- {
-  "id": "Soybean___healthy",
-  "name": "Soybean · healthy",
-  "healthy": true
- },
- {
-  "id": "Squash___Powdery_mildew",
-  "name": "Squash · Powdery mildew",
-  "healthy": false
- },
- {
-  "id": "Strawberry___Leaf_scorch",
-  "name": "Strawberry · Leaf scorch",
-  "healthy": false
- },
- {
-  "id": "Strawberry___healthy",
-  "name": "Strawberry · healthy",
-  "healthy": true
- },
- {
-  "id": "Tomato___Bacterial_spot",
-  "name": "Tomato · Bacterial spot",
-  "healthy": false
- },
- {
-  "id": "Tomato___Early_blight",
-  "name": "Tomato · Early blight",
-  "healthy": false
- },
- {
-  "id": "Tomato___Late_blight",
-  "name": "Tomato · Late blight",
-  "healthy": false
- },
- {
-  "id": "Tomato___Leaf_Mold",
-  "name": "Tomato · Leaf Mold",
-  "healthy": false
- },
- {
-  "id": "Tomato___Septoria_leaf_spot",
-  "name": "Tomato · Septoria leaf spot",
-  "healthy": false
- },
- {
-  "id": "Tomato___Spider_mites Two-spotted_spider_mite",
-  "name": "Tomato · Spider mites Two-spotted spider mite",
-  "healthy": false
- },
- {
-  "id": "Tomato___Target_Spot",
-  "name": "Tomato · Target Spot",
-  "healthy": false
- },
- {
-  "id": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
-  "name": "Tomato · Tomato Yellow Leaf Curl Virus",
-  "healthy": false
- },
- {
-  "id": "Tomato___Tomato_mosaic_virus",
-  "name": "Tomato · Tomato mosaic virus",
-  "healthy": false
- },
- {
-  "id": "Tomato___healthy",
-  "name": "Tomato · healthy",
-  "healthy": true
- }
-]
+{
+ "leaf_threshold": 4.377001762390137,
+ "classes": [
+  {
+   "id": "Apple___Apple_scab",
+   "name": "Apple · Apple scab",
+   "healthy": false
+  },
+  {
+   "id": "Apple___Black_rot",
+   "name": "Apple · Black rot",
+   "healthy": false
+  },
+  {
+   "id": "Apple___Cedar_apple_rust",
+   "name": "Apple · Cedar apple rust",
+   "healthy": false
+  },
+  {
+   "id": "Apple___healthy",
+   "name": "Apple · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Blueberry___healthy",
+   "name": "Blueberry · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Cherry_(including_sour)___Powdery_mildew",
+   "name": "Cherry · Powdery mildew",
+   "healthy": false
+  },
+  {
+   "id": "Cherry_(including_sour)___healthy",
+   "name": "Cherry · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+   "name": "Corn · Cercospora leaf spot Gray leaf spot",
+   "healthy": false
+  },
+  {
+   "id": "Corn_(maize)___Common_rust_",
+   "name": "Corn · Common rust",
+   "healthy": false
+  },
+  {
+   "id": "Corn_(maize)___Northern_Leaf_Blight",
+   "name": "Corn · Northern Leaf Blight",
+   "healthy": false
+  },
+  {
+   "id": "Corn_(maize)___healthy",
+   "name": "Corn · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Grape___Black_rot",
+   "name": "Grape · Black rot",
+   "healthy": false
+  },
+  {
+   "id": "Grape___Esca_(Black_Measles)",
+   "name": "Grape · Esca (Black Measles)",
+   "healthy": false
+  },
+  {
+   "id": "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+   "name": "Grape · Leaf blight (Isariopsis Leaf Spot)",
+   "healthy": false
+  },
+  {
+   "id": "Grape___healthy",
+   "name": "Grape · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Orange___Haunglongbing_(Citrus_greening)",
+   "name": "Orange · Haunglongbing (Citrus greening)",
+   "healthy": false
+  },
+  {
+   "id": "Peach___Bacterial_spot",
+   "name": "Peach · Bacterial spot",
+   "healthy": false
+  },
+  {
+   "id": "Peach___healthy",
+   "name": "Peach · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Pepper,_bell___Bacterial_spot",
+   "name": "Pepper (bell) · Bacterial spot",
+   "healthy": false
+  },
+  {
+   "id": "Pepper,_bell___healthy",
+   "name": "Pepper (bell) · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Potato___Early_blight",
+   "name": "Potato · Early blight",
+   "healthy": false
+  },
+  {
+   "id": "Potato___Late_blight",
+   "name": "Potato · Late blight",
+   "healthy": false
+  },
+  {
+   "id": "Potato___healthy",
+   "name": "Potato · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Raspberry___healthy",
+   "name": "Raspberry · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Soybean___healthy",
+   "name": "Soybean · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Squash___Powdery_mildew",
+   "name": "Squash · Powdery mildew",
+   "healthy": false
+  },
+  {
+   "id": "Strawberry___Leaf_scorch",
+   "name": "Strawberry · Leaf scorch",
+   "healthy": false
+  },
+  {
+   "id": "Strawberry___healthy",
+   "name": "Strawberry · healthy",
+   "healthy": true
+  },
+  {
+   "id": "Tomato___Bacterial_spot",
+   "name": "Tomato · Bacterial spot",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Early_blight",
+   "name": "Tomato · Early blight",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Late_blight",
+   "name": "Tomato · Late blight",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Leaf_Mold",
+   "name": "Tomato · Leaf Mold",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Septoria_leaf_spot",
+   "name": "Tomato · Septoria leaf spot",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Spider_mites Two-spotted_spider_mite",
+   "name": "Tomato · Spider mites Two-spotted spider mite",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Target_Spot",
+   "name": "Tomato · Target Spot",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+   "name": "Tomato · Tomato Yellow Leaf Curl Virus",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___Tomato_mosaic_virus",
+   "name": "Tomato · Tomato mosaic virus",
+   "healthy": false
+  },
+  {
+   "id": "Tomato___healthy",
+   "name": "Tomato · healthy",
+   "healthy": true
+  }
+ ]
+}

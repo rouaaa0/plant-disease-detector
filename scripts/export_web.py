@@ -1,8 +1,10 @@
 """Export the field-ready model to ONNX so it runs inside a web browser.
 
-The exported network returns two things for one 224x224 image:
-  * logits   (1, 38)      - one score per class
+The exported network returns three things for one 224x224 image:
+  * logits   (1, 38)       - one score per class
   * cams     (1, 38, 7, 7) - a heat-map per class
+  * leaf     (1,)          - "is this even a leaf?" score (see plantdx/leafcheck.py);
+                             compared with leaf_threshold in classes.json
 
 Why the heat-map is exact and cheap here: EfficientNet ends with
 "average the 7x7 feature maps, then a linear layer". So the score of class c
@@ -32,25 +34,30 @@ OUT = ROOT / "web"
 
 
 class WebModel(torch.nn.Module):
-    def __init__(self, model: torch.nn.Module):
+    def __init__(self, model: torch.nn.Module, leaf_weight: np.ndarray, leaf_bias: float):
         super().__init__()
         self.model = model
+        self.register_buffer("leaf_weight", torch.from_numpy(leaf_weight).float())
+        self.register_buffer("leaf_bias", torch.tensor(float(leaf_bias)))
 
     def forward(self, x):
         features = self.model.forward_features(x)                    # (1, 1280, 7, 7)
         weight = self.model.classifier.weight                        # (38, 1280)
         cams = torch.einsum("kc,bchw->bkhw", weight, features)       # (1, 38, 7, 7)
         logits = cams.mean(dim=(2, 3)) + self.model.classifier.bias  # same as the normal head
-        return logits, cams
+        embedding = features.mean(dim=(2, 3))                         # (1, 1280)
+        leaf = embedding @ self.leaf_weight + self.leaf_bias          # (1,)
+        return logits, cams, leaf
 
 
 def main() -> None:
     model, classes = load_model("field_ready", torch.device("cpu"))
-    web = WebModel(model).eval()
+    check = np.load(ROOT / "models" / "leafcheck.npz")
+    web = WebModel(model, check["weight"], check["bias"]).eval()
     OUT.mkdir(exist_ok=True)
     dummy = torch.randn(1, 3, 224, 224)
     torch.onnx.export(web, (dummy,), OUT / "model.onnx", input_names=["image"],
-                      output_names=["logits", "cams"], opset_version=17, dynamo=False)
+                      output_names=["logits", "cams", "leaf"], opset_version=17, dynamo=False)
 
     # Check: the ONNX model must give the same answers as PyTorch.
     with torch.no_grad():
@@ -59,7 +66,8 @@ def main() -> None:
     assert np.allclose(expected, got, atol=1e-3), np.abs(expected - got).max()
 
     labels = [{"id": c, "name": pretty(c), "healthy": "healthy" in c} for c in classes]
-    (OUT / "classes.json").write_text(json.dumps(labels, ensure_ascii=False, indent=1))
+    meta = {"leaf_threshold": float(check["threshold"]), "classes": labels}
+    (OUT / "classes.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     size = (OUT / "model.onnx").stat().st_size / 1e6
     print(f"Exported web/model.onnx ({size:.1f} MB); matches PyTorch (max diff "
           f"{np.abs(expected - got).max():.2e})")
